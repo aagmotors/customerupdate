@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Information Update — AAG Electric Motors & Pumps</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f4f4;color:#1a1a1a;padding:2rem 1rem}
+  .wrap{max-width:680px;margin:0 auto}
+  .header{background:#0a0a0a;color:#fff;padding:2rem 2rem 1.5rem;border-radius:10px 10px 0 0}
+  .header-sub{font-size:11px;color:#9B1C1C;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+  .header h1{font-size:22px;font-weight:600;margin-bottom:6px}
+  .header p{font-size:13px;color:#aaa;line-height:1.6}
+  .form-body{background:#fff;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 10px 10px;padding:2rem}
+  .section{margin-bottom:2rem}
+  .section-label{font-size:11px;font-weight:700;color:#9B1C1C;text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem;padding-bottom:.5rem;border-bottom:2px solid #9B1C1C}
+  .row{display:grid;gap:14px;margin-bottom:14px}
+  .row-2{grid-template-columns:1fr 1fr}
+  .row-3{grid-template-columns:1fr 1fr 1fr}
+  .field label{font-size:13px;color:#555;display:block;margin-bottom:5px;font-weight:500}
+  .field input,.field select,.field textarea{width:100%;font-size:14px;padding:9px 12px;border:1px solid #d0d0d0;border-radius:6px;background:#fff;color:#1a1a1a;font-family:inherit;transition:border-color .2s}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:#9B1C1C;box-shadow:0 0 0 3px rgba(155,28,28,.1)}
+  .field textarea{resize:vertical;min-height:80px}
+  .req{color:#9B1C1C}
+  .contact-block{background:#f9f9f9;border:1px solid #e8e8e8;border-radius:8px;padding:1.25rem;margin-bottom:12px}
+  .contact-block-title{font-size:12px;font-weight:700;color:#555;margin-bottom:.75rem;text-transform:uppercase;letter-spacing:.05em}
+  .add-btn{background:#fff;border:1px dashed #bbb;border-radius:6px;padding:10px 16px;font-size:13px;color:#666;cursor:pointer;width:100%;text-align:left;margin-top:4px;font-family:inherit}
+  .add-btn:hover{background:#f5f5f5;border-color:#9B1C1C;color:#9B1C1C}
+  .remove-btn{font-size:12px;color:#999;cursor:pointer;background:none;border:none;float:right;font-family:inherit}
+  .remove-btn:hover{color:#9B1C1C}
+  .checkbox-row{display:flex;align-items:center;gap:8px;margin-bottom:.75rem}
+  .checkbox-row input[type=checkbox]{width:auto;margin:0;accent-color:#9B1C1C}
+  .checkbox-row label{font-size:13px;color:#555;margin:0;cursor:pointer;font-weight:500}
+  .auth-box{background:#f9f9f9;border:1px solid #e8e8e8;border-radius:8px;padding:1rem 1.25rem;font-size:12px;color:#666;margin-bottom:1.25rem;line-height:1.6}
+  .submit-btn{background:#9B1C1C;color:#fff;border:none;border-radius:6px;padding:12px 28px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;width:100%}
+  .submit-btn:hover{background:#7a1515}
+  .submit-btn:disabled{opacity:.5;cursor:not-allowed}
+  .success-box{display:none;background:#f0faf4;border:1px solid #a3d9b1;border-radius:8px;padding:1.5rem;margin-top:1.5rem;text-align:center}
+  .success-box h2{font-size:18px;color:#1a6b33;margin-bottom:.5rem}
+  .success-box p{font-size:14px;color:#2d7a44}
+  .footer-note{text-align:center;font-size:12px;color:#999;margin-top:1.5rem;line-height:1.6}
+  .divider{height:1px;background:#ebebeb;margin:1.5rem 0}
+  .error-msg{font-size:12px;color:#9B1C1C;margin-top:4px;display:none}
+  .field.has-error input,.field.has-error select,.field.has-error textarea{border-color:#9B1C1C}
+  .field.has-error .error-msg{display:block}
+  @media(max-width:520px){.row-2,.row-3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="header-sub">AAG Electric Motors &amp; Pumps, Inc.</div>
+    <h1>Customer Information Update</h1>
+    <p>Please review and update your billing address and contact information below. Submit when complete — no printing or scanning required.</p>
+  </div>
+
+  <div class="form-body">
+    <form id="update-form">
+      <input type="hidden" name="access_key" value="930110e6-772a-4c14-a83d-2a8dafb43978">
+      <input type="hidden" name="subject" value="Customer Info Update — AAG Electric Motors & Pumps">
+      <input type="hidden" name="from_name" value="AAG Customer Update Form">
+      <input type="checkbox" name="botcheck" style="display:none">
+
+      <!-- COMPANY -->
+      <div class="section">
+        <div class="section-label">Company Information</div>
+        <div class="row">
+          <div class="field" id="f-company">
+            <label>Company name <span class="req">*</span></label>
+            <input type="text" name="Company Name" placeholder="ABC Corporation">
+            <div class="error-msg">Please enter your company name.</div>
+          </div>
+        </div>
+        <div class="row row-2">
+          <div class="field">
+            <label>Account / PO number</label>
+            <input type="text" name="Account Number" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label>Industry / type</label>
+            <select name="Industry Type">
+              <option value="">— Select —</option>
+              <option>Municipality / Utilities</option>
+              <option>Wastewater / Lift Stations</option>
+              <option>Industrial / Manufacturing</option>
+              <option>Commercial</option>
+              <option>Condo / HOA</option>
+              <option>Agriculture</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- BILLING ADDRESS -->
+      <div class="section">
+        <div class="section-label">Billing Address</div>
+        <div class="row">
+          <div class="field" id="f-bill-street">
+            <label>Street address <span class="req">*</span></label>
+            <input type="text" name="Billing Street" placeholder="123 Main Street">
+            <div class="error-msg">Please enter a billing street address.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Suite / unit / PO Box</label>
+            <input type="text" name="Billing Suite" placeholder="Optional">
+          </div>
+        </div>
+        <div class="row row-3">
+          <div class="field" id="f-bill-city">
+            <label>City <span class="req">*</span></label>
+            <input type="text" name="Billing City" placeholder="Panama City">
+            <div class="error-msg">Required.</div>
+          </div>
+          <div class="field" id="f-bill-state">
+            <label>State <span class="req">*</span></label>
+            <select name="Billing State">
+              <option value="">— Select —</option>
+              <option>FL</option><option>AL</option><option>GA</option><option>MS</option><option>LA</option><option>TX</option><option>SC</option><option>NC</option><option>TN</option><option>Other</option>
+            </select>
+            <div class="error-msg">Required.</div>
+          </div>
+          <div class="field" id="f-bill-zip">
+            <label>ZIP <span class="req">*</span></label>
+            <input type="text" name="Billing ZIP" placeholder="32405" maxlength="10">
+            <div class="error-msg">Required.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SHIP TO -->
+      <div class="section">
+        <div class="section-label">Physical / Ship-To Address</div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="same-billing" name="Ship-To Same as Billing" value="Yes" onchange="toggleShip(this)">
+          <label for="same-billing">Same as billing address</label>
+        </div>
+        <div id="ship-fields">
+          <div class="row">
+            <div class="field">
+              <label>Street address</label>
+              <input type="text" name="Ship-To Street" placeholder="123 Industrial Drive">
+            </div>
+          </div>
+          <div class="row row-3">
+            <div class="field"><label>City</label><input type="text" name="Ship-To City" placeholder="Panama City"></div>
+            <div class="field"><label>State</label>
+              <select name="Ship-To State">
+                <option value="">— Select —</option>
+                <option>FL</option><option>AL</option><option>GA</option><option>MS</option><option>LA</option><option>TX</option><option>Other</option>
+              </select>
+            </div>
+            <div class="field"><label>ZIP</label><input type="text" name="Ship-To ZIP" placeholder="32405" maxlength="10"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACTS -->
+      <div class="section">
+        <div class="section-label">Primary Contacts</div>
+        <p style="font-size:13px;color:#777;margin-bottom:1rem">Add everyone who should receive invoices, quotes, or service communications.</p>
+        <div id="contacts-list">
+          <div class="contact-block" id="contact-0">
+            <div class="contact-block-title">Contact 1</div>
+            <div class="row row-2">
+              <div class="field" id="f-c1-first"><label>First name <span class="req">*</span></label><input type="text" name="Contact 1 First Name" placeholder="Jane"><div class="error-msg">Required.</div></div>
+              <div class="field" id="f-c1-last"><label>Last name <span class="req">*</span></label><input type="text" name="Contact 1 Last Name" placeholder="Smith"><div class="error-msg">Required.</div></div>
+            </div>
+            <div class="row row-2">
+              <div class="field"><label>Title / role</label><input type="text" name="Contact 1 Title" placeholder="Accounts Payable"></div>
+              <div class="field"><label>Direct phone</label><input type="tel" name="Contact 1 Phone" placeholder="(850) 555-0100"></div>
+            </div>
+            <div class="row row-2">
+              <div class="field" id="f-c1-email"><label>Email <span class="req">*</span></label><input type="email" name="Contact 1 Email" placeholder="jane@company.com"><div class="error-msg">Valid email required.</div></div>
+              <div class="field"><label>Receives</label>
+                <select name="Contact 1 Receives">
+                  <option value="">— Select —</option>
+                  <option>Invoices &amp; Quotes</option><option>Invoices Only</option><option>Quotes Only</option><option>Service Updates</option><option>All Communications</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="add-btn" onclick="addContact()">+ Add another contact</button>
+      </div>
+
+      <!-- BILLING PREFS -->
+      <div class="section">
+        <div class="section-label">Billing Preferences</div>
+        <div class="row row-2">
+          <div class="field">
+            <label>Preferred invoice delivery</label>
+            <select name="Invoice Delivery">
+              <option value="">— Select —</option>
+              <option>Email (PDF)</option><option>Mail (paper)</option><option>Both</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Payment terms on file</label>
+            <select name="Payment Terms">
+              <option value="">— No change —</option>
+              <option>Net 15</option><option>Net 30</option><option>Net 45</option><option>Net 60</option><option>COD</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Tax exempt certificate number (if applicable)</label>
+            <input type="text" name="Tax Exempt Certificate" placeholder="Certificate number or N/A">
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="section">
+        <div class="section-label">Notes / Additional Changes</div>
+        <div class="field">
+          <label>Anything else our team should know?</label>
+          <textarea name="Notes" placeholder="e.g. New PO required on all invoices over $500, updated billing contact starting July 1..."></textarea>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- AUTH -->
+      <div class="auth-box">
+        <strong>Authorization:</strong> By submitting this form, you confirm the information provided is accurate and you are authorized to update this account on behalf of your company.
+      </div>
+      <div class="row row-2">
+        <div class="field" id="f-auth-name">
+          <label>Your full name <span class="req">*</span></label>
+          <input type="text" name="Authorized By" placeholder="Full name">
+          <div class="error-msg">Required.</div>
+        </div>
+        <div class="field" id="f-auth-email">
+          <label>Your email <span class="req">*</span></label>
+          <input type="email" name="Authorizing Email" placeholder="you@company.com">
+          <div class="error-msg">Valid email required.</div>
+        </div>
+      </div>
+      <div class="row" style="max-width:220px">
+        <div class="field">
+          <label>Date</label>
+          <input type="date" name="Date" id="auth-date">
+        </div>
+      </div>
+
+      <button type="button" class="submit-btn" id="submit-btn" onclick="submitForm()">Submit Update</button>
+    </form>
+
+    <div class="success-box" id="success-box">
+      <h2>&#10003; Submitted — thank you!</h2>
+      <p>AAG will review your updated information within 1–2 business days.<br>Questions? Call us at <strong>850-763-9386</strong> or visit <strong>aagpumps.com</strong>.</p>
+    </div>
+
+    <div class="footer-note">
+      AAG Electric Motors &amp; Pumps, Inc. &nbsp;|&nbsp; 2340 Industrial Drive, Panama City, FL 32405<br>
+      850-763-9386 &nbsp;|&nbsp; aagpumps.com
+    </div>
+  </div>
+</div>
+
+<script>
+let contactCount = 1;
+
+document.getElementById('auth-date').value = new Date().toISOString().split('T')[0];
+
+function toggleShip(cb) {
+  const fields = document.getElementById('ship-fields');
+  fields.style.opacity = cb.checked ? '0.35' : '1';
+  fields.style.pointerEvents = cb.checked ? 'none' : 'auto';
+}
+
+function addContact() {
+  contactCount++;
+  const n = contactCount;
+  const div = document.createElement('div');
+  div.className = 'contact-block';
+  div.innerHTML = `
+    <div class="contact-block-title">Contact ${n} <button type="button" class="remove-btn" onclick="this.closest('.contact-block').remove()">✕ remove</button></div>
+    <div class="row row-2">
+      <div class="field"><label>First name</label><input type="text" name="Contact ${n} First Name" placeholder="John"></div>
+      <div class="field"><label>Last name</label><input type="text" name="Contact ${n} Last Name" placeholder="Doe"></div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>Title / role</label><input type="text" name="Contact ${n} Title" placeholder="Manager"></div>
+      <div class="field"><label>Direct phone</label><input type="tel" name="Contact ${n} Phone" placeholder="(850) 555-0100"></div>
+    </div>
+    <div class="row row-2">
+      <div class="field"><label>Email</label><input type="email" name="Contact ${n} Email" placeholder="john@company.com"></div>
+      <div class="field"><label>Receives</label>
+        <select name="Contact ${n} Receives">
+          <option value="">— Select —</option>
+          <option>Invoices &amp; Quotes</option><option>Invoices Only</option><option>Quotes Only</option><option>Service Updates</option><option>All Communications</option>
+        </select>
+      </div>
+    </div>`;
+  document.getElementById('contacts-list').appendChild(div);
+}
+
+function validate(id, type) {
+  const el = document.getElementById(id);
+  if (!el) return true;
+  const input = el.querySelector('input, select');
+  let valid = type === 'email'
+    ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim())
+    : input.value.trim() !== '';
+  el.classList.toggle('has-error', !valid);
+  return valid;
+}
+
+function submitForm() {
+  let ok = true;
+  ok = validate('f-company') && ok;
+  ok = validate('f-bill-street') && ok;
+  ok = validate('f-bill-city') && ok;
+  ok = validate('f-bill-state') && ok;
+  ok = validate('f-bill-zip') && ok;
+  ok = validate('f-c1-first') && ok;
+  ok = validate('f-c1-last') && ok;
+  ok = validate('f-c1-email', 'email') && ok;
+  ok = validate('f-auth-name') && ok;
+  ok = validate('f-auth-email', 'email') && ok;
+
+  if (!ok) {
+    document.querySelector('.has-error')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const form = document.getElementById('update-form');
+  const data = new FormData(form);
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body: data
+  })
+  .then(res => res.json())
+  .then(res => {
+    if (res.success) {
+      form.style.display = 'none';
+      document.getElementById('success-box').style.display = 'block';
+      document.getElementById('success-box').scrollIntoView({ behavior: 'smooth' });
+    } else {
+      btn.disabled = false;
+      btn.textContent = 'Submit Update';
+      alert('Something went wrong. Please try again or call us at 850-763-9386.');
+    }
+  })
+  .catch(() => {
+    btn.disabled = false;
+    btn.textContent = 'Submit Update';
+    alert('Connection error. Please try again or call us at 850-763-9386.');
+  });
+}
+</script>
+</body>
+</html>
